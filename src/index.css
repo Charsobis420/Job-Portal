@@ -2,15 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base{
-    ul, ol {
-        list-style: revert;
-        font-size: medium;
-    }
-    p {
-        font-size: medium;
-    }
-    li {
-        margin-left: 1em;
-    }
+/* Light Mode Tokens (crisp modern slate + indigo/violet) */
+:root {
+  --ms-50: 15 23 42;       /* slate-900 primary text */
+  --ms-100: 15 23 42;      /* slate-900 heading text */
+  --ms-200: 30 41 59;      /* slate-800 strong body */
+  --ms-300: 71 85 105;     /* slate-600 muted text */
+  --ms-400: 100 116 139;   /* slate-500 subtle meta */
+  --ms-500: 148 163 184;   /* slate-400 icons/hints */
+  --ms-600: 203 213 225;   /* slate-300 strong border */
+  --ms-700: 226 232 240;   /* slate-200 divider/hover */
+  --ms-800: 241 245 249;   /* slate-100 chip/soft bg */
+  --ms-900: 255 255 255;   /* white elevated card */
+  --ms-950: 248 250 252;   /* slate-50 page canvas */
+
+  --accent-300: 99 102 241;   /* indigo-500 */
+  --accent-400: 79 70 229;    /* indigo-600 (strong contrast on light) */
+  --accent-500: 67 56 202;    /* indigo-700 hover */
+
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-border: rgba(148, 163, 184, 0.28);
+  color-scheme: light;
+}
+
+/* Dark Mode Tokens (deep obsidian slate + luminous indigo/violet) */
+.dark,
+[data-mantine-color-scheme="dark"] {
+  --ms-50: 248 250 252;    /* slate-50 brightest text */
+  --ms-100: 241 245 249;   /* slate-100 heading text */
+  --ms-200: 226 232 240;   /* slate-200 strong body */
+  --ms-300: 148 163 184;   /* slate-400 muted text */
+  --ms-400: 100 116 139;   /* slate-500 subtle meta */
+  --ms-500: 71 85 105;     /* slate-600 */
+  --ms-600: 51 65 85;      /* slate-700 */
+  --ms-700: 38 49 69;      /* custom slate divider */
+  --ms-800: 26 35 52;      /* chip / soft dark bg */
+  --ms-900: 17 24 39;      /* gray-900 elevated card */
+  --ms-950: 10 14 24;      /* deep obsidian page canvas */
+
+  --accent-300: 165 180 252;  /* indigo-300 */
+  --accent-400: 129 140 248;  /* indigo-400 luminous accent */
+  --accent-500: 99 102 241;   /* indigo-500 hover */
+
+  --surface-glass: rgba(17, 24, 39, 0.72);
+  --surface-border: rgba(129, 140, 248, 0.22);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: rgb(var(--ms-950));
+    color: rgb(var(--ms-100));
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ul,
+  ol {
+    list-style: revert;
+    font-size: medium;
+  }
+
+  p {
+    font-size: medium;
+  }
+
+  li {
+    margin-left: 1em;
+  }
+}
+
+/* Modern reusable surface & hero styles */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--surface-border);
+}
+
+.job-card-modern {
+  background-color: rgb(var(--ms-900));
+  border: 1px solid var(--surface-border);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.job-card-modern:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--accent-400) / 0.65);
+  box-shadow: 0 14px 30px -14px rgb(var(--accent-400) / 0.35);
+}
+
+.hero-gradient-bg {
+  background-image:
+    radial-gradient(60% 55% at 18% 12%, rgb(var(--accent-400) / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 88% 20%, rgba(34, 211, 238, 0.12), transparent 70%);
+}
+
+/* Light-mode safety override for white text classes inside header/pages */
+html:not(.dark) .text-white {
+  color: rgb(var(--ms-100));
+}
+
+html:not(.dark) button.force-white-text,
+html:not(.dark) .force-white-text {
+  color: #ffffff !important;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--ms-600) / 0.6);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent-400) / 0.7);
 }

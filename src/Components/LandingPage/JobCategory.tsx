@@ -1,27 +1,58 @@
 import { Carousel } from "@mantine/carousel";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { jobCategory } from "../../Data/Data";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { resetFilter, updateFilter } from "../../Slices/FilterSlice";
 
 const JobCategory = () => {
-    return <div className="mt-20 pb-5">
-        <div className="text-4xl md-mx:text-3xl sm-mx:text-2xl xs-mx:text-xl text-center font-semibold mb-3 text-mine-shaft-100">Browse <span className="text-gold-400">Job</span> Category</div>
-        <div className="text-lg sm-mx:text-base xs-mx:text-sm mb-10 mx-auto text-mine-shaft-300 text-center w-1/2 sm-mx:w-11/12">Explore diverse job opportunities tailored to your skills. Start your career journey today!</div>
-        <Carousel slideSize="22%" slideGap="md" loop className="focus-visible:[&_button]:!outline-none [&_button]:!bg-gold-400 [&_button]:!border-none [&_button]:hover:opacity-75 [&_button]:opacity-0 hover:[&_button]:opacity-100" nextControlIcon={<IconArrowRight className="h-8 w-8" />}
-      previousControlIcon={<IconArrowLeft className="h-8 w-8" />}>
-            {
-                jobCategory.map((category, index) => <Carousel.Slide key={index}>
-                    <div className="flex flex-col items-center w-64 sm-mx:w-56 xs-mx:w-48 gap-2 border border-gold-400 p-5 rounded-xl hover:cursor-pointer hover:shadow-[0_0_5px_2px_black] my-5 transition duration-300 ease-in-out !shadow-gold-300">
-                        <div className="p-2 bg-gold-300 rounded-full">
-                            <img className="h-8 w-8 sm-mx:h-6 sm-mx:w-6 xs-mx:h-4 xs-mx:w-4" src={`/Category/${category.name}.png`} alt={category.name} />
-                        </div>
-                        <div className="text-mine-shaft-100 text-xl sm-mx:text-lg xs-mx:text-base font-semibold">{category.name}</div>
-                        <div className="text-sm xs-mx:text-xs text-center text-mine-shaft-300">{category.desc}</div>
-                        <div className="text-gold-300 text-lg sm-mx:text-base xs-mx:text-sm">{category.jobs}+ new jobs posted</div>
-                    </div>
-                </Carousel.Slide>)
-            }
-        </Carousel>
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
 
-    </div>
-}
+    const handleBrowse = (categoryName: string) => {
+        dispatch(resetFilter());
+        dispatch(updateFilter({ "Job Title": [categoryName.split(" ")[0]] }));
+        navigate("/find-jobs");
+    };
+
+    return (
+        <section className="py-16 px-6 lg:px-10 max-w-7xl mx-auto">
+            <h2 className="text-3xl md-mx:text-2xl text-center font-bold mb-3 text-mine-shaft-100">
+                Browse <span className="text-gold-400">Job</span> Categories
+            </h2>
+            <p className="text-base sm-mx:text-sm mb-10 mx-auto text-mine-shaft-300 text-center max-w-2xl">
+                Explore diverse opportunities tailored to your skills and jump straight into matching roles.
+            </p>
+            <Carousel
+                slideSize={{ base: "100%", xs: "50%", sm: "33.333%", lg: "25%" }}
+                slideGap="lg"
+                align="start"
+                loop
+                className="focus-visible:[&_button]:!outline-none"
+                nextControlIcon={<IconArrowRight className="h-5 w-5" />}
+                previousControlIcon={<IconArrowLeft className="h-5 w-5" />}
+            >
+                {jobCategory.map((category, index) => (
+                    <Carousel.Slide key={index} className="h-auto">
+                        <button
+                            type="button"
+                            onClick={() => handleBrowse(category.name)}
+                            className="job-card-modern w-full h-full flex flex-col items-center text-center gap-3 p-6 rounded-2xl cursor-pointer"
+                        >
+                            <div className="p-3.5 bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-gold-400/30 rounded-2xl">
+                                <img className="h-9 w-9 object-contain" src={`/Category/${category.name}.png`} alt={category.name} />
+                            </div>
+                            <div className="text-mine-shaft-100 text-lg font-semibold">{category.name}</div>
+                            <div className="text-sm text-mine-shaft-300 leading-relaxed flex-1">{category.desc}</div>
+                            <div className="text-gold-400 text-sm font-semibold mt-auto pt-2">
+                                {category.jobs}+ roles posted
+                            </div>
+                        </button>
+                    </Carousel.Slide>
+                ))}
+            </Carousel>
+        </section>
+    );
+};
+
 export default JobCategory;

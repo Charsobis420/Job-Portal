@@ -2,22 +2,30 @@ import { Avatar, Rating } from "@mantine/core";
 import { testimonials } from "../../Data/Data";
 
 const Testimonials = () => {
-    return <div className="mt-20 pb-5 p-5">
-        <div className="text-4xl md-mx:text-3xl sm-mx:text-2xl xs-mx:text-xl text-center font-semibold mb-3 text-mine-shaft-100">What <span className="text-gold-400">Users</span> say about us?</div>
-        <div className="flex justify-evenly gap-5 md-mx:flex-wrap mt-10">
-        {
-            testimonials.map((data, index) => <div key={index} className="flex flex-col gap-3 w-[23%] md-mx:w-[45%] xs-mx:w-full border-gold-400 p-3 border rounded-xl">
-            <div className="flex gap-2 items-center">
-                <Avatar className="!h-14 !w-14" src="avatar.png" alt="it's me" />
-                <div>
-                    <div className="text-lg sm-mx:text-base xs-mx:text-sm text-mine-shaft-100 font-semibold">{data.name}</div>
-                    <Rating value={data.rating} fractions={2} readOnly />
-                </div>
+    return (
+        <section className="py-16 px-6 lg:px-10 max-w-7xl mx-auto">
+            <h2 className="text-3xl md-mx:text-2xl text-center font-bold mb-10 text-mine-shaft-100">
+                What <span className="text-gold-400">Users</span> say about us
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                {testimonials.map((data, index) => (
+                    <div
+                        key={index}
+                        className="job-card-modern h-full flex flex-col gap-3 p-5 rounded-2xl"
+                    >
+                        <div className="flex gap-3 items-center">
+                            <Avatar size="md" radius="xl" src={`/avatar${index % 3 === 0 ? "" : index % 3}.png`} alt={data.name} />
+                            <div>
+                                <div className="text-base text-mine-shaft-100 font-semibold">{data.name}</div>
+                                <Rating value={data.rating} fractions={2} readOnly size="xs" color="indigo" />
+                            </div>
+                        </div>
+                        <p className="text-sm text-mine-shaft-300 leading-relaxed flex-1">"{data.testimonial}"</p>
+                    </div>
+                ))}
             </div>
-            <div className="text-xs text-mine-shaft-300">{data.testimonial}</div>
-        </div>)
-        }
-        </div>
-    </div>
-}
+        </section>
+    );
+};
+
 export default Testimonials;

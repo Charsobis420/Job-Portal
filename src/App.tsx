@@ -1,48 +1,50 @@
 import './App.css';
-import { createTheme, Divider, MantineProvider } from '@mantine/core';
+import { createTheme, localStorageColorSchemeManager, MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import '@mantine/carousel/styles.css';
 import '@mantine/tiptap/styles.css';
 import '@mantine/dates/styles.css';
 import '@mantine/notifications/styles.css';
-import HomePage from './Pages/HomePage';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import FindTalentPage from './Pages/FindTalentPage';
-import FindJobsPage from './Pages/FindJobsPage';
-import TalentProfilePage from './Pages/TalentProfilePage';
-import PostJobPage from './Pages/PostJobPage';
-import JobDescPage from './Pages/JobDescPage';
-import ApplyJobPage from './Pages/ApplyJobPage';
-import CompanyPage from './Pages/CompanyPage';
-import PostedJobPage from './Pages/PostedJobPage';
-import JobHistoryPage from './Pages/JobHistoryPage';
-import SignUpPage from './Pages/SignUpPage';
-import ProfilePage from './Pages/ProfilePage';
-import Header from './Components/Header/Header';
-import Footer from './Components/Footer/Footer';
 import { Notifications } from '@mantine/notifications';
 import { Provider } from 'react-redux';
 import Store from './Store';
-import { getItem } from './Services/LocalStorageService';
 import AppRoutes from './Pages/AppRoutes';
+
+const colorSchemeManager = localStorageColorSchemeManager({
+  key: 'jobhook-color-scheme',
+});
 
 function App() {
   const theme = createTheme({
-    focusRing: "never",
+    focusRing: "auto",
     fontFamily: 'Poppins, sans-serif',
     primaryColor: "brightSun",
-    primaryShade: 4,
+    primaryShade: { light: 6, dark: 4 },
+    defaultRadius: "md",
     colors: {
-      'brightSun': ['#fefce8', '#fffbc2', '#fff487', '#ffe643', '#ffd419', '#efb903', '#ce8f00', '#a46504', '#884f0b', '#734010', '#432105'],
-      'mineShaft': ["#f6f6f6", "#e7e7e7", "#d1d1d1", "#b0b0b0", "#888888", "#6d6d6d", "#5d5d5d", "#4f4f4f", "#454545", "#3d3d3d", "#2d2d2d"]
-    }
-  })
+      // Modern Indigo/Violet accent scale
+      brightSun: [
+        '#eef2ff', '#e0e7ff', '#c7d2fe', '#a5b4fc', '#818cf8',
+        '#6366f1', '#4f46e5', '#4338ca', '#3730a3', '#312e81',
+      ],
+      // Crisp Slate neutral scale
+      mineShaft: [
+        '#f8fafc', '#f1f5f9', '#e2e8f0', '#cbd5e1', '#94a3b8',
+        '#64748b', '#475569', '#334155', '#1e293b', '#0f172a',
+      ],
+    },
+  });
+
   return (
     <Provider store={Store}>
-    <MantineProvider defaultColorScheme='dark' theme={theme}>
-      <Notifications position="top-center" zIndex={1000} />
-      <AppRoutes />
-    </MantineProvider>
+      <MantineProvider
+        defaultColorScheme="dark"
+        colorSchemeManager={colorSchemeManager}
+        theme={theme}
+      >
+        <Notifications position="top-center" zIndex={1000} />
+        <AppRoutes />
+      </MantineProvider>
     </Provider>
   );
 }

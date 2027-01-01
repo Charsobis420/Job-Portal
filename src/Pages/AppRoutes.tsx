@@ -14,7 +14,6 @@ import ProfilePage from '../Pages/ProfilePage';
 import UnauthorizedPage from '../Pages/UnauthorizedPage';
 import Header from '../Components/Header/Header';
 import Footer from '../Components/Footer/Footer';
-import { Divider } from '@mantine/core';
 import ProtectedRoute from '../Services/ProtectedRoute';
 import PublicRoute from '../Services/PublicRoute';
 
@@ -26,9 +25,8 @@ const AppRoutes = () => {
           v7_relativeSplatPath: true,
         }}
       >
-        <div className='relative'>
+        <div className='relative min-h-screen bg-mine-shaft-950'>
           <Header />
-          <Divider size="xs" mx="md" />
           <Routes>
             <Route path='/' element={<HomePage />} />
             <Route path='/find-jobs' element={<FindJobsPage />} />

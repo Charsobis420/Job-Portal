@@ -2,15 +2,23 @@ import Marquee from "react-fast-marquee";
 import { companies } from "../../Data/Data";
 
 const Companies = () => {
-    return <div className="mt-20 pb-5">
-        <div className="text-4xl md-mx:text-3xl sm-mx:text-2xl xs-mx:text-xl text-center font-semibold mb-10 text-mine-shaft-100">Trusted By <span className="text-gold-400">1000+</span> Companies</div>
-        <Marquee pauseOnHover={true}>
-            {
-                companies.map((company, index) => <div key={index} className="mx-8 sm-mx:mx-6 xs-mx:mx-4 xsm-mx:mx-2 px-2 py-1 hover:bg-mine-shaft-900 rounded-xl cursor-pointer">
-                    <img className="h-14" src={`/Companies/${company}.png`} alt={company} />
-                </div>)
-            }
-        </Marquee>
-    </div>
-}
+    return (
+        <section className="py-16 px-4">
+            <h2 className="text-3xl md-mx:text-2xl text-center font-bold mb-10 text-mine-shaft-100">
+                Trusted by <span className="text-gold-400">leading</span> companies
+            </h2>
+            <Marquee pauseOnHover gradient={false} speed={40}>
+                {companies.map((company, index) => (
+                    <div
+                        key={index}
+                        className="mx-6 px-5 py-3 bg-mine-shaft-900 border border-mine-shaft-700/50 rounded-2xl flex items-center justify-center shadow-sm hover:border-gold-400/50 transition"
+                    >
+                        <img className="h-10 w-auto object-contain" src={`/Companies/${company}.png`} alt={company} />
+                    </div>
+                ))}
+            </Marquee>
+        </section>
+    );
+};
+
 export default Companies;

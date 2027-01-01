@@ -1,33 +1,45 @@
-import { Avatar } from "@mantine/core";
+import { Avatar, Progress } from "@mantine/core";
 import { work } from "../../Data/Data";
 
 const Working = () => {
-    return <div className="mt-20 pb-5">
-        <div className="text-4xl md-mx:text-3xl sm-mx:text-2xl xs-mx:text-xl text-center font-semibold mb-3 text-mine-shaft-100">How it <span className="text-gold-400">Works</span></div>
-        <div className="text-lg mb-10 sm-mx:text-base xs-mx:text-sm mx-auto text-mine-shaft-300 text-center w-1/2 sm-mx:w-11/12">Effortlessly navigate through the process and land your dream jobs.</div>
-        <div className="flex px-16 bs-mx:px-10 gap-2 md-mx:flex-col md-mx:px-5 justify-between items-center">
-            <div className="relative">
-                <img className="w-[30rem]" src="/Working/Girl.png" alt="girl" />
-                <div className="w-36 xs-mx:w-28 flex top-[15%] right-0 absolute flex-col items-center gap-1 border border-gold-400 rounded-xl py-3 px-1 backdrop-blur-md">
-                <Avatar className="!h-16 !w-16 xs-mx:!h-12 xs-mx:!w-12" src="avatar1.png" alt="it's me" />
-                <div className="text-sm sm-mx:text-xs font-semibold text-mine-shaft-200 text-center">Complete your profile</div>
-                <div className="text-xs text-mine-shaft-300">70% Completed</div>
+    return (
+        <section className="py-16 px-6 lg:px-16 max-w-7xl mx-auto">
+            <h2 className="text-3xl md-mx:text-2xl text-center font-bold mb-3 text-mine-shaft-100">
+                How it <span className="text-gold-400">Works</span>
+            </h2>
+            <p className="text-base sm-mx:text-sm mb-12 mx-auto text-mine-shaft-300 text-center max-w-2xl">
+                Three clear steps from creating your profile to landing your next offer.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div className="relative flex justify-center">
+                    <img className="w-full max-w-[26rem] object-contain" src="/Working/Girl.png" alt="Candidate building profile" />
+                    <div className="glass-card w-44 flex top-[16%] right-2 sm:right-8 absolute flex-col items-center gap-2 rounded-2xl p-3.5 shadow-lg">
+                        <Avatar size="lg" src="/avatar1.png" alt="Candidate avatar" />
+                        <div className="text-xs font-semibold text-mine-shaft-100 text-center">Complete your profile</div>
+                        <Progress w="100%" size="sm" radius="xl" value={70} color="brightSun" />
+                        <div className="text-[11px] text-mine-shaft-300">70% Completed</div>
+                    </div>
+                </div>
+                <div className="flex flex-col gap-6">
+                    {work.map((item, index) => (
+                        <div
+                            key={index}
+                            className="job-card-modern flex items-center gap-5 p-5 rounded-2xl"
+                        >
+                            <div className="p-3 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-gold-400/30 rounded-2xl shrink-0">
+                                <img className="h-10 w-10 object-contain" src={`/Working/${item.name}.png`} alt={item.name} />
+                            </div>
+                            <div>
+                                <div className="text-xs font-semibold text-gold-400 uppercase tracking-wide mb-0.5">Step {index + 1}</div>
+                                <div className="text-mine-shaft-100 text-lg font-semibold">{item.name}</div>
+                                <div className="text-mine-shaft-300 text-sm">{item.desc}</div>
+                            </div>
+                        </div>
+                    ))}
                 </div>
             </div>
-            <div className="flex flex-col gap-10">
-                {
-                    work.map((item, index) => <div key={index} className="flex items-center gap-4">
-                    <div className="p-2.5 bg-gold-300 rounded-full">
-                        <img className="h-12 w-12 md-mx:w-9 md-mx:h-9 sm-mx:w-7 sm-mx:h-7" src={`/Working/${item.name}.png`} alt={item.name} />
-                    </div>
-                    <div>
-                        <div className="text-mine-shaft-200 text-xl md-mx:text-lg sm-mx:text-base font-semibold">{item.name}</div>
-                        <div className="text-mine-shaft-300 md-mx:text-sm sm-mx:text-xs">{item.desc}</div>
-                    </div>
-                </div>)
-                }
-            </div>
-        </div>
-    </div>
-}
+        </section>
+    );
+};
+
 export default Working;

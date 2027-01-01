@@ -1,3 +1,5 @@
+import { Badge, Button } from "@mantine/core";
+import { IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import JobCard from "./JobCard";
 import Sort from "./Sort";
@@ -13,8 +15,13 @@ const Jobs = () => {
     const sort = useSelector((state: any) => state.sort);
     const [filteredJobs, setFilteredJobs] = useState<any[]>([]);
 
+    const hasActiveFilters = Object.keys(filter || {}).some((k) => {
+        const v = filter[k];
+        if (k === "salary" && Array.isArray(v)) return v[0] > 0 || v[1] < 300;
+        return Array.isArray(v) ? v.length > 0 : Boolean(v);
+    });
+
     useEffect(() => {
-        dispatch(resetFilter());
         dispatch(resetSort());
         getAllJobs()
             .then((res) => {
@@ -55,18 +62,47 @@ const Jobs = () => {
     }, [filter, jobList]);
 
     return (
-        <div className="px-5 py-5">
-            <div className="flex justify-between flex-wrap mt-5">
-                <div className="text-2xl xs-mx:text-xl font-semibold">Recommended Jobs</div>
-                <Sort sort="job" />
+        <div className="max-w-7xl mx-auto px-6 py-8">
+            <div className="flex justify-between items-center flex-wrap gap-4">
+                <div className="flex items-center gap-3">
+                    <h1 className="text-2xl xs-mx:text-xl font-bold text-mine-shaft-100">Recommended Jobs</h1>
+                    <Badge variant="light" color="brightSun" size="lg" radius="xl">
+                        {filteredJobs.length} {filteredJobs.length === 1 ? "job" : "jobs"}
+                    </Badge>
+                </div>
+                <div className="flex items-center gap-3">
+                    {hasActiveFilters && (
+                        <Button
+                            size="xs"
+                            variant="subtle"
+                            color="red"
+                            leftSection={<IconX size={14} />}
+                            onClick={() => dispatch(resetFilter())}
+                        >
+                            Clear Filters
+                        </Button>
+                    )}
+                    <Sort sort="job" />
+                </div>
             </div>
-            <div className="mt-10 flex flex-wrap gap-5">
-                {filteredJobs.length > 0 ? (
-                    filteredJobs.map((job: any, index: any) => <JobCard key={job.id ?? index} {...job} />)
-                ) : (
-                    <div className="text-mine-shaft-300">No jobs found matching your filters.</div>
-                )}
-            </div>
+
+            {filteredJobs.length > 0 ? (
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
+                    {filteredJobs.map((job: any, index: any) => (
+                        <JobCard key={job.id ?? index} {...job} />
+                    ))}
+                </div>
+            ) : (
+                <div className="mt-12 rounded-2xl bg-mine-shaft-900 border border-mine-shaft-700/60 p-12 text-center">
+                    <div className="text-lg font-semibold text-mine-shaft-100">No jobs found matching your filters</div>
+                    <p className="text-sm text-mine-shaft-300 mt-1">Try widening your search criteria or clearing active filters.</p>
+                    {hasActiveFilters && (
+                        <Button mt="md" variant="light" color="brightSun" onClick={() => dispatch(resetFilter())}>
+                            Reset Filters
+                        </Button>
+                    )}
+                </div>
+            )}
         </div>
     );
 };

@@ -34,7 +34,11 @@ const SignUp = () => {
             nextErrors.confirmPassword = data.confirmPassword !== value ? "Passwords do not match" : "";
         }
         if (name === "confirmPassword") {
-            nextErrors.confirmPassword = data.password !== value ? "Passwords do not match" : "";
+            nextErrors.confirmPassword = !value
+                ? "Please confirm your password."
+                : data.password !== value
+                ? "Passwords do not match"
+                : "";
         }
         setFormError(nextErrors);
     };
@@ -46,6 +50,8 @@ const SignUp = () => {
             if (key === "accountType") continue;
             if (key !== "confirmPassword") {
                 newFormError[key] = signUpValidation(key, data[key]);
+            } else if (!data[key]) {
+                newFormError[key] = "Please confirm your password.";
             } else if (data[key] !== data["password"]) {
                 newFormError[key] = "Passwords do not match";
             }
@@ -70,7 +76,7 @@ const SignUp = () => {
                 setTimeout(() => {
                     setLoading(false);
                     navigate("/login");
-                }, 1000);
+                }, 900);
             })
             .catch((err) => {
                 setLoading(false);
@@ -84,23 +90,23 @@ const SignUp = () => {
             <LoadingOverlay
                 visible={loading}
                 zIndex={1000}
-                className="translate-x-1/2"
                 overlayProps={{ radius: 'sm', blur: 2 }}
-                loaderProps={{ color: 'brightSun.4', type: 'bars' }}
+                loaderProps={{ color: 'brightSun', type: 'bars' }}
             />
-            <div className="w-1/2 sm-mx:py-20 sm-mx:w-full px-20 bs-mx:px-10 md-mx:px-5 flex flex-col justify-center gap-3">
-                <div className="text-2xl font-semibold">Create Account</div>
+            <div className="w-full max-w-md bg-mine-shaft-900 border border-mine-shaft-700/60 rounded-3xl p-8 shadow-card-soft flex flex-col gap-3.5">
+                <div>
+                    <h1 className="text-2xl font-bold text-mine-shaft-100">Create account</h1>
+                    <p className="text-sm text-mine-shaft-300 mt-1">Start hiring or applying in seconds</p>
+                </div>
                 <TextInput value={data.name} error={formError.name} name="name" onChange={handleChange} withAsterisk label="Full Name" placeholder="Your name" />
-                <TextInput value={data.email} error={formError.email} name="email" onChange={handleChange} withAsterisk leftSection={<IconAt style={{ width: rem(16), height: rem(16) }} />} label="Email" placeholder="Your email" />
+                <TextInput value={data.email} error={formError.email} name="email" onChange={handleChange} withAsterisk leftSection={<IconAt style={{ width: rem(16), height: rem(16) }} />} label="Email" placeholder="you@example.com" />
                 <PasswordInput value={data.password} error={formError.password} name="password" onChange={handleChange} withAsterisk leftSection={<IconLock style={{ width: rem(18), height: rem(18) }} stroke={1.5} />} label="Password" placeholder="Password" />
                 <PasswordInput value={data.confirmPassword} error={formError.confirmPassword} name="confirmPassword" onChange={handleChange} withAsterisk leftSection={<IconLock style={{ width: rem(18), height: rem(18) }} stroke={1.5} />} label="Confirm Password" placeholder="Confirm password" />
-                <Radio.Group value={data.accountType} onChange={handleChange} label="You are?" withAsterisk>
-                    <div className="flex gap-6 sm-mx:gap-3">
-                        <Group mt="xs">
-                            <Radio className="py-4 px-6 sm-mx:px-4 sm-mx:py-2 border hover:bg-mine-shaft-900 has-[:checked]:bg-gold-400/5 has-[:checked]:border-gold-400 border-mine-shaft-800 rounded-lg" autoContrast value="APPLICANT" label="Applicant" />
-                            <Radio className="py-4 px-6 sm-mx:px-4 sm-mx:py-2 border hover:bg-mine-shaft-900 has-[:checked]:bg-gold-400/5 has-[:checked]:border-gold-400 border-mine-shaft-800 rounded-lg" autoContrast value="EMPLOYER" label="Employer" />
-                        </Group>
-                    </div>
+                <Radio.Group value={data.accountType} onChange={handleChange} label="I am a" withAsterisk>
+                    <Group mt="xs" grow>
+                        <Radio className="py-3 px-4 border hover:bg-mine-shaft-800/70 has-[:checked]:bg-gold-400/10 has-[:checked]:border-gold-400 border-mine-shaft-700 rounded-xl transition" value="APPLICANT" label="Applicant" />
+                        <Radio className="py-3 px-4 border hover:bg-mine-shaft-800/70 has-[:checked]:bg-gold-400/10 has-[:checked]:border-gold-400 border-mine-shaft-700 rounded-xl transition" value="EMPLOYER" label="Employer" />
+                    </Group>
                 </Radio.Group>
                 <Checkbox
                     checked={acceptedTerms}
@@ -109,14 +115,23 @@ const SignUp = () => {
                         if (event.currentTarget.checked) setTermsError("");
                     }}
                     error={termsError}
-                    autoContrast
-                    label={<>I accept <Anchor>terms & conditions</Anchor></>}
+                    label={<span className="text-sm text-mine-shaft-300">I accept <Anchor>terms & conditions</Anchor></span>}
                 />
-                <Button loading={loading} onClick={handleSubmit} autoContrast variant="filled">Sign Up</Button>
-                <div className="text-center sm-mx:text-sm xs-mx:text-xs">
-                    Have an account?{" "}
+                <Button
+                    loading={loading}
+                    onClick={handleSubmit}
+                    variant="gradient"
+                    gradient={{ from: "indigo", to: "violet", deg: 120 }}
+                    size="md"
+                    radius="xl"
+                    className="force-white-text"
+                >
+                    Sign Up
+                </Button>
+                <div className="text-center text-sm text-mine-shaft-300">
+                    Already have an account?{" "}
                     <span
-                        className="text-gold-400 hover:underline cursor-pointer"
+                        className="text-gold-400 font-semibold hover:underline cursor-pointer"
                         onClick={() => { navigate("/login"); setFormError(form); setData(form); }}
                     >
                         Login
