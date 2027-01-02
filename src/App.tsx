@@ -42,7 +42,7 @@ function App() {
         colorSchemeManager={colorSchemeManager}
         theme={theme}
       >
-        <Notifications position="top-center" zIndex={1000} />
+        <Notifications position="bottom-right" zIndex={1000} />
         <AppRoutes />
       </MantineProvider>
     </Provider>

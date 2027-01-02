@@ -51,11 +51,12 @@ const ProfileMenu = () => {
           rightSection={
             <Switch
               checked={isDark}
-              onChange={(e) => { e.stopPropagation(); toggleTheme(); }}
-              onClick={(e) => e.stopPropagation()}
+              onChange={() => {}}
+              style={{ pointerEvents: 'none' }}
               size="sm"
               color="brightSun"
               aria-label="Toggle dark mode"
+              tabIndex={-1}
             />
           }
         >

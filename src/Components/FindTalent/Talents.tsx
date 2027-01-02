@@ -1,4 +1,4 @@
-import { Badge, Button } from "@mantine/core";
+import { Badge, Button, Loader } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import Sort from "../FindJobs/Sort";
@@ -10,6 +10,7 @@ import { resetFilter } from "../../Slices/FilterSlice";
 const Talents = () => {
     const dispatch = useDispatch();
     const [talents, setTalents] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
     const filter = useSelector((state: any) => state.filter);
     const sort = useSelector((state: any) => state.sort);
     const [filteredTalents, setFilteredTalents] = useState<any[]>([]);
@@ -22,9 +23,11 @@ const Talents = () => {
 
     useEffect(() => {
         dispatch(resetFilter());
+        setLoading(true);
         getAllProfiles()
             .then((res) => setTalents(Array.isArray(res) ? res : []))
-            .catch(() => setTalents([]));
+            .catch(() => setTalents([]))
+            .finally(() => setLoading(false));
     }, [dispatch]);
 
     useEffect(() => {
@@ -72,7 +75,12 @@ const Talents = () => {
                 </div>
             </div>
 
-            {filteredTalents.length > 0 ? (
+            {loading ? (
+                <div className="mt-16 flex flex-col items-center gap-3 text-mine-shaft-300">
+                    <Loader color="brightSun" size="lg" />
+                    <span className="text-sm">Loading talent profiles...</span>
+                </div>
+            ) : filteredTalents.length > 0 ? (
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
                     {filteredTalents.map((talent: any, index: any) => (
                         <TalentCard key={talent.id ?? index} {...talent} />

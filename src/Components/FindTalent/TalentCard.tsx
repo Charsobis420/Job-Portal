@@ -153,9 +153,18 @@ const TalentCard = (props: any) => {
                 </div>
 
                 {(props.invited || props.posted) && (
-                    <Button color="brightSun" variant="filled" radius="xl" size="sm" fullWidth onClick={openApp} className="force-white-text">
-                        View Application
-                    </Button>
+                    <div className={props.invited ? "grid grid-cols-2 gap-2" : ""}>
+                        {props.invited && (
+                            <Link to={profileLinkId != null ? `/talent-profile/${profileLinkId}` : "#"}>
+                                <Button color="brightSun" variant="subtle" radius="xl" size="sm" fullWidth disabled={profileLinkId == null}>
+                                    Profile
+                                </Button>
+                            </Link>
+                        )}
+                        <Button color="brightSun" variant="filled" radius="xl" size="sm" fullWidth onClick={openApp} className="force-white-text">
+                            View Application
+                        </Button>
+                    </div>
                 )}
             </div>
 

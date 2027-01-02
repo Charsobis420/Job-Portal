@@ -42,7 +42,7 @@ const CertiCard = (props: any) => {
                     <div className="text-xs text-mine-shaft-400">ID: {props.certificateId}</div>
                 </div>
                 {props.edit && (
-                    <ActionIcon onClick={handleDelete} size={matches ? "md" : "lg"} color="red" variant="subtle">
+                    <ActionIcon onClick={handleDelete} size={matches ? "md" : "lg"} color="red" variant="subtle" aria-label="Delete certificate">
                         <IconTrash className="h-4/5 w-4/5" stroke={1.5} />
                     </ActionIcon>
                 )}

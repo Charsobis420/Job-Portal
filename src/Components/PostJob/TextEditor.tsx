@@ -8,10 +8,7 @@ import Superscript from '@tiptap/extension-superscript';
 import SubScript from '@tiptap/extension-subscript';
 import { useEffect } from 'react';
 
-const TextEditor = (props:any) => {
-  useEffect(() => {
-    editor?.commands.setContent(props.data);
-  }, [props.data]);
+const TextEditor = (props: any) => {
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -22,15 +19,21 @@ const TextEditor = (props:any) => {
       Highlight,
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
     ],
-    content:props.form.getValues().description,
+    content: props.form.getValues().description,
     onUpdate({ editor }) {
       props.form.setFieldValue('description', editor.getHTML());
     },
   });
 
+  useEffect(() => {
+    if (editor && props.data !== undefined && editor.getHTML() !== props.data) {
+      editor.commands.setContent(props.data || '');
+    }
+  }, [editor, props.data]);
+
   return (
     <RichTextEditor editor={editor}>
-      <RichTextEditor.Toolbar bg="mineShaft.10" sticky stickyOffset={60}>
+      <RichTextEditor.Toolbar style={{ backgroundColor: 'var(--bg-surface)' }} sticky stickyOffset={60}>
         <RichTextEditor.ControlsGroup>
           <RichTextEditor.Bold />
           <RichTextEditor.Italic />
@@ -72,7 +75,7 @@ const TextEditor = (props:any) => {
         </RichTextEditor.ControlsGroup>
       </RichTextEditor.Toolbar>
 
-      <RichTextEditor.Content bg="mineShaft.10" />
+      <RichTextEditor.Content style={{ backgroundColor: 'var(--bg-surface)' }} />
     </RichTextEditor>
   );
 }

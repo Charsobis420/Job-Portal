@@ -1,22 +1,32 @@
 import { ActionIcon } from "@mantine/core";
 import { IconExternalLink } from "@tabler/icons-react";
+import { Link } from "react-router-dom";
 
 const CompanyCard = (props: any) => {
-    return <div>
-        <div className="flex justify-between bg-mine-shaft-900 items-center rounded-lg p-2">
-            <div className="flex gap-2 items-center">
-                <div className="p-2 bg-mine-shaft-800 rounded-md">
-                    <img className="h-7" src={`/Icons/${props.name}.png`} alt="" />
+    const formattedEmployees =
+        typeof props.employees === "number"
+            ? props.employees.toLocaleString()
+            : props.employees;
+
+    return (
+        <Link
+            to={`/company/${encodeURIComponent(props.name)}`}
+            className="flex justify-between bg-mine-shaft-900 border border-mine-shaft-700/50 hover:border-gold-400/50 items-center rounded-xl p-3 transition"
+        >
+            <div className="flex gap-3 items-center min-w-0">
+                <div className="p-2 bg-mine-shaft-800 rounded-lg shrink-0">
+                    <img className="h-7 w-7 object-contain" src={`/Icons/${props.name}.png`} alt={props.name} />
                 </div>
-                <div>
-                    <div className="font-semibold">{props.jobTitle}</div>
-                    <div className="text-xs text-mine-shaft-300">{props.name} &#x2022; {props.employees} Employees </div>
+                <div className="min-w-0">
+                    <div className="font-semibold text-mine-shaft-100 truncate">{props.name}</div>
+                    <div className="text-xs text-mine-shaft-300 truncate">{formattedEmployees} Employees</div>
                 </div>
             </div>
-            <ActionIcon color="brightSun.4" variant="subtle">
-                <IconExternalLink />
+            <ActionIcon component="span" color="brightSun.4" variant="subtle" aria-hidden="true">
+                <IconExternalLink size={18} />
             </ActionIcon>
-        </div>
-    </div>
-}
+        </Link>
+    );
+};
+
 export default CompanyCard;

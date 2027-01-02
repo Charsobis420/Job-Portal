@@ -1,4 +1,4 @@
-import { Badge, Button } from "@mantine/core";
+import { Badge, Button, Loader } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import JobCard from "./JobCard";
@@ -11,6 +11,7 @@ import { resetSort } from "../../Slices/SortSlice";
 const Jobs = () => {
     const dispatch = useDispatch();
     const [jobList, setJobList] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
     const filter = useSelector((state: any) => state.filter);
     const sort = useSelector((state: any) => state.sort);
     const [filteredJobs, setFilteredJobs] = useState<any[]>([]);
@@ -23,12 +24,14 @@ const Jobs = () => {
 
     useEffect(() => {
         dispatch(resetSort());
+        setLoading(true);
         getAllJobs()
             .then((res) => {
                 const jobs = Array.isArray(res) ? res : [];
                 setJobList(jobs.filter((job: any) => job.jobStatus === "ACTIVE"));
             })
-            .catch(() => setJobList([]));
+            .catch(() => setJobList([]))
+            .finally(() => setLoading(false));
     }, [dispatch]);
 
     useEffect(() => {
@@ -86,7 +89,12 @@ const Jobs = () => {
                 </div>
             </div>
 
-            {filteredJobs.length > 0 ? (
+            {loading ? (
+                <div className="mt-16 flex flex-col items-center gap-3 text-mine-shaft-300">
+                    <Loader color="brightSun" size="lg" />
+                    <span className="text-sm">Loading active jobs...</span>
+                </div>
+            ) : filteredJobs.length > 0 ? (
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
                     {filteredJobs.map((job: any, index: any) => (
                         <JobCard key={job.id ?? index} {...job} />

@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Checkbox, Combobox, Group, Input, Pill, PillsInput, useCombobox } from '@mantine/core';
 import { IconSearch, IconSelector } from '@tabler/icons-react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { updateFilter } from '../../Slices/FilterSlice';
 
 const MultiInput = (props:any) => {
   const dispatch = useDispatch();
+  const filter = useSelector((state: any) => state.filter);
+  const storeValue: string[] = Array.isArray(filter?.[props.title]) ? filter[props.title] : [];
   useEffect(() => {
       setData(props.options);
-  }, [])
+  }, [props.options])
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
     onDropdownOpen: () => combobox.updateSelectedOptionIndex('active'),
@@ -16,7 +18,11 @@ const MultiInput = (props:any) => {
 
   const [search, setSearch] = useState('');
   const [data, setData] = useState<string[]>([]);
-  const [value, setValue] = useState<string[]>([]);
+  const [value, setValue] = useState<string[]>(storeValue);
+
+  useEffect(() => {
+    setValue(storeValue);
+  }, [JSON.stringify(storeValue)]);
 
   const exactOptionMatch = data.some((item) => item === search);
 
@@ -90,7 +96,7 @@ const MultiInput = (props:any) => {
       <Combobox.Search
             value={search}
             onChange={(event) => setSearch(event.currentTarget.value)}
-            placeholder="Search groceries"
+            placeholder={`Search ${props.title}...`}
           />
         <Combobox.Options>
           {options}

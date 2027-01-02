@@ -3,10 +3,11 @@ import { Combobox, InputBase, ScrollArea, useCombobox } from '@mantine/core';
 
 const SelectInput = (props:any) => {
   useEffect(() => {
-      setData(props.options);
-      setValue(props.form.getInputProps(props.name).value);
-      setSearch(props.form.getInputProps(props.name).value);
-  }, [props]);
+      setData(props.options || []);
+      const fieldVal = props.form.getInputProps(props.name).value ?? '';
+      setValue(fieldVal);
+      setSearch(fieldVal);
+  }, [props.options, props.form.values[props.name]]);
   const combobox = useCombobox({
     onDropdownClose: () => combobox.resetSelectedOption(),
   });
@@ -18,7 +19,7 @@ const SelectInput = (props:any) => {
   const exactOptionMatch = data.some((item) => item === search);
   const filteredOptions = exactOptionMatch
     ? data
-    : data.filter((item) => item.toLowerCase().includes(search?.toLowerCase().trim()));
+    : data.filter((item) => item.toLowerCase().includes((search || '').toLowerCase().trim()));
 
   const options = filteredOptions.map((item) => (
     <Combobox.Option value={item} key={item}>

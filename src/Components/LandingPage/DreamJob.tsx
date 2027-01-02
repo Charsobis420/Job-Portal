@@ -43,6 +43,7 @@ const DreamJob = () => {
                             onChange={(e) => setJobTitle(e.currentTarget.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                             className="flex-1 min-w-[140px]"
+                            classNames={{ label: "!text-mine-shaft-200 !font-medium !text-xs" }}
                             variant="unstyled"
                             px="sm"
                             label="Job Title"
@@ -54,6 +55,7 @@ const DreamJob = () => {
                             onChange={(e) => setJobType(e.currentTarget.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
                             className="flex-1 min-w-[120px]"
+                            classNames={{ label: "!text-mine-shaft-200 !font-medium !text-xs" }}
                             variant="unstyled"
                             px="sm"
                             label="Job Type"

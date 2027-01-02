@@ -1,8 +1,8 @@
 import { Button, Collapse, Divider, RangeSlider } from "@mantine/core";
 import MultiInput from "./MultiInput";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { dropdownData } from "../../Data/JobsData";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { updateFilter } from "../../Slices/FilterSlice";
 import { useDisclosure, useMediaQuery } from "@mantine/hooks";
 
@@ -10,7 +10,15 @@ const SearchBar = () => {
     const matches = useMediaQuery('(max-width: 475px)');
     const [opened, { toggle }] = useDisclosure(false);
     const dispatch = useDispatch();
+    const filter = useSelector((state: any) => state.filter);
     const [value, setValue] = useState<[number, number]>([0, 300]);
+    useEffect(() => {
+        if (Array.isArray(filter?.salary) && filter.salary.length === 2) {
+            setValue([filter.salary[0], filter.salary[1]]);
+        } else {
+            setValue([0, 300]);
+        }
+    }, [filter?.salary]);
     const handleChange = (event: any) => {
         dispatch(updateFilter({ salary: event }));
     }

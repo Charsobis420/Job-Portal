@@ -34,11 +34,20 @@ const JobCard = (props: any) => {
                         </div>
                     </div>
                 </div>
-                {user && (savedJobs.includes(props.id) ? (
-                    <IconBookmarkFilled onClick={handleSaveJob} className="text-gold-400 cursor-pointer shrink-0" size={20} stroke={1.6} />
-                ) : (
-                    <IconBookmark onClick={handleSaveJob} className="hover:text-gold-400 text-mine-shaft-400 cursor-pointer shrink-0 transition" size={20} stroke={1.6} />
-                ))}
+                {user && (
+                    <button
+                        type="button"
+                        onClick={handleSaveJob}
+                        aria-label={savedJobs.includes(props.id) ? "Remove saved job" : "Save job"}
+                        className="shrink-0 bg-transparent border-0 p-0 cursor-pointer"
+                    >
+                        {savedJobs.includes(props.id) ? (
+                            <IconBookmarkFilled className="text-gold-400" size={20} stroke={1.6} />
+                        ) : (
+                            <IconBookmark className="hover:text-gold-400 text-mine-shaft-400 transition" size={20} stroke={1.6} />
+                        )}
+                    </button>
+                )}
             </div>
 
             <div className="flex gap-1.5 flex-wrap text-[11px] font-medium">
