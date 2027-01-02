@@ -16,6 +16,7 @@ import ProfilePage from '../Pages/ProfilePage';
 import UnauthorizedPage from '../Pages/UnauthorizedPage';
 import Header from '../Components/Header/Header';
 import Footer from '../Components/Footer/Footer';
+import AICopilot from '../Components/AICopilot/AICopilot';
 import ProtectedRoute from '../Services/ProtectedRoute';
 import PublicRoute from '../Services/PublicRoute';
 
@@ -49,6 +50,7 @@ const AppRoutes = () => {
             <Route path='*' element={<HomePage />} />
           </Routes>
           <Footer />
+          <AICopilot />
         </div>
       </BrowserRouter>
     );
