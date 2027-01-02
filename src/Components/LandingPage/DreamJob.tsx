@@ -21,8 +21,8 @@ const DreamJob = () => {
 
     return (
         <section className="hero-gradient-bg py-12 lg:py-16 px-6 md:px-10 lg:px-16">
-            <div className="max-w-7xl mx-auto flex sm-mx:flex-col-reverse items-center gap-10">
-                <div className="flex flex-col w-[48%] sm-mx:w-full gap-5">
+            <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center gap-10">
+                <div className="flex flex-col w-full lg:w-[48%] gap-5">
                     <div className="inline-flex w-fit items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-400/10 border border-gold-400/30 text-gold-400 text-xs font-semibold">
                         <IconSparkles size={15} /> Modern Hiring Platform
                     </div>
@@ -87,7 +87,7 @@ const DreamJob = () => {
                     </div>
                 </div>
 
-                <div className="w-[52%] sm-mx:w-full flex items-center justify-center">
+                <div className="w-full lg:w-[52%] flex items-center justify-center">
                     <div className="w-full max-w-[30rem] relative">
                         <img className="w-full h-auto object-contain drop-shadow-2xl" src="/Boy.png" alt="Job seeker illustration" />
                         <div className="hidden lg:block glass-card absolute -right-4 top-[52%] rounded-2xl p-3 shadow-lg">

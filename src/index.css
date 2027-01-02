@@ -122,6 +122,13 @@ html:not(.dark) .force-white-text {
   color: #ffffff !important;
 }
 
+/* Unified Rich Text Editor surface across Dark & Light modes */
+.mantine-RichTextEditor-toolbar,
+.mantine-RichTextEditor-content,
+.mantine-RichTextEditor-content .ProseMirror {
+  background-color: rgb(var(--ms-900)) !important;
+}
+
 /* Clean scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
