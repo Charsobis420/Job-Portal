@@ -109,6 +109,22 @@ const AICopilot = () => {
     useEffect(() => { voiceOutRef.current = voiceOut; }, [voiceOut]);
     useEffect(() => { phaseRef.current = phase; }, [phase]);
 
+    // Clear previous session's Copilot log, shortlist, and state when user switches or logs out
+    useEffect(() => {
+        activeRef.current = false;
+        setPhase("idle");
+        setLogs([]);
+        setResults([]);
+        setProgress({ current: 0, total: 0 });
+        setCurrentItem(null);
+        setHeardText("");
+        setSelectedJobId(null);
+        setCursorVisible(false);
+        setCursor(null);
+        queueRef.current = [];
+        idxRef.current = 0;
+    }, [user?.id]);
+
     useEffect(() => {
         logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [logs]);
@@ -267,7 +283,7 @@ const AICopilot = () => {
             await sleep(750);
             if (!activeRef.current) return;
             await moveCursorTo("h1", `${item.match.score}% match`);
-            await moveCursorTo("a[href^='/apply-job/'] button, button", "Reviewing Apply");
+            await moveCursorTo("a[href^='/apply-job/'] button", "Reviewing Apply");
             setPhase("asking");
             const prompt = `Found a ${item.match.score}% match: ${job.jobTitle} at ${job.company}, ₹${job.packageOffered} LPA. ${item.match.reasons[0]}. Should I apply for you? Say Yes, No, or Stop.`;
             addLog("ai", prompt);
