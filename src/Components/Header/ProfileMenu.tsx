@@ -7,6 +7,7 @@ import { removeUser } from '../../Slices/UserSlice';
 import { removeJwt } from '../../Slices/JwtSlice';
 import { setProfile } from '../../Slices/ProfileSlice';
 import { useThemeToggle } from '../../hooks/useThemeToggle';
+import { invalidateCache } from '../../Services/apiCache';
 
 const ProfileMenu = () => {
   const user = useSelector((state: any) => state.user);
@@ -17,6 +18,7 @@ const ProfileMenu = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    invalidateCache();
     dispatch(removeJwt());
     dispatch(removeUser());
     dispatch(setProfile({}));

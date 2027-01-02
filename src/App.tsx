@@ -7,14 +7,23 @@ import '@mantine/dates/styles.css';
 import '@mantine/notifications/styles.css';
 import { Notifications } from '@mantine/notifications';
 import { Provider } from 'react-redux';
+import { useEffect } from 'react';
 import Store from './Store';
 import AppRoutes from './Pages/AppRoutes';
+import { getAllJobs } from './Services/JobService';
+import { API_BASE_URL } from './config/api';
 
 const colorSchemeManager = localStorageColorSchemeManager({
   key: 'jobhook-color-scheme',
 });
 
 function App() {
+  useEffect(() => {
+    // Wake Render backend and pre-warm public job listings immediately on first visit
+    fetch(`${API_BASE_URL}/health`, { method: 'GET' }).catch(() => {});
+    getAllJobs().catch(() => {});
+  }, []);
+
   const theme = createTheme({
     focusRing: "auto",
     fontFamily: 'Poppins, sans-serif',
