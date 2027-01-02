@@ -6,8 +6,9 @@ import { footerLinks } from "../../Data/Data";
 
 const ROUTE_MAP: Record<string, string> = {
     "Find Job": "/find-jobs",
-    "Find Company": "/company/Google",
+    "Find Company": "/companies",
     "Find Employee": "/find-talent",
+    "About Us": "/about",
 };
 
 const INFO_MODAL_CONTENT: Record<string, { title: string; body: string }> = {

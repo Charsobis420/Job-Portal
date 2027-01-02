@@ -3,7 +3,7 @@ import { work } from "../../Data/Data";
 
 const Working = () => {
     return (
-        <section className="py-16 px-6 lg:px-16 max-w-7xl mx-auto">
+        <section id="how-it-works" className="scroll-mt-24 py-16 px-6 lg:px-16 max-w-7xl mx-auto">
             <h2 className="text-3xl md-mx:text-2xl text-center font-bold mb-3 text-mine-shaft-100">
                 How it <span className="text-gold-400">Works</span>
             </h2>

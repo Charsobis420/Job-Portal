@@ -7,6 +7,8 @@ import PostJobPage from '../Pages/PostJobPage';
 import JobDescPage from '../Pages/JobDescPage';
 import ApplyJobPage from '../Pages/ApplyJobPage';
 import CompanyPage from '../Pages/CompanyPage';
+import CompaniesPage from '../Pages/CompaniesPage';
+import AboutPage from '../Pages/AboutPage';
 import PostedJobPage from '../Pages/PostedJobPage';
 import JobHistoryPage from '../Pages/JobHistoryPage';
 import SignUpPage from '../Pages/SignUpPage';
@@ -33,7 +35,9 @@ const AppRoutes = () => {
             <Route path='/jobs/:id' element={<JobDescPage />} />
             <Route path='/apply-job/:id' element={<ProtectedRoute allowedRoles={["APPLICANT"]}><ApplyJobPage /></ProtectedRoute>} />
             <Route path='/find-talent' element={<ProtectedRoute><FindTalentPage /></ProtectedRoute>} />
+            <Route path='/companies' element={<CompaniesPage />} />
             <Route path='/company/:name' element={<CompanyPage />} />
+            <Route path='/about' element={<AboutPage />} />
             <Route path='/job-history' element={<ProtectedRoute allowedRoles={["APPLICANT"]}><JobHistoryPage /></ProtectedRoute>} />
             <Route path='/talent-profile/:id' element={<ProtectedRoute><TalentProfilePage /></ProtectedRoute>} />
             <Route path='/posted-job/:id' element={<ProtectedRoute allowedRoles={["EMPLOYER"]}><PostedJobPage /></ProtectedRoute>} />

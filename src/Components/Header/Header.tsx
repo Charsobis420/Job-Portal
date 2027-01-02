@@ -1,6 +1,6 @@
 import { ActionIcon, Burger, Button, Drawer, Tooltip } from "@mantine/core";
 import { IconAnchor, IconMoon, IconSun, IconX } from "@tabler/icons-react";
-import NavLinks, { getNavLinks } from "./NavLinks";
+import NavLinks, { getNavLinks, scrollToHowItWorks } from "./NavLinks";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import ProfileMenu from "./ProfileMenu";
 import { useDispatch, useSelector } from "react-redux";
@@ -90,16 +90,24 @@ const Header = () => {
         {user ? (
           <ProfileMenu />
         ) : (
-          <Link to="/login">
-            <Button
-              variant="gradient"
-              gradient={{ from: "indigo", to: "violet", deg: 120 }}
-              radius="xl"
-              size="sm"
-            >
-              Login
-            </Button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link to="/signup" className="hidden sm:inline-flex">
+              <Button variant="outline" color="brightSun" radius="xl" size="sm">
+                Sign Up
+              </Button>
+            </Link>
+            <Link to="/login">
+              <Button
+                variant="gradient"
+                gradient={{ from: "indigo", to: "violet", deg: 120 }}
+                radius="xl"
+                size="sm"
+                className="force-white-text"
+              >
+                Login
+              </Button>
+            </Link>
+          </div>
         )}
 
         {user ? <NotiMenu /> : null}
@@ -128,20 +136,56 @@ const Header = () => {
           }
         >
           <div className="flex flex-col gap-3 px-2 pt-5">
-            {links.map((link, index) => (
-              <Link
-                key={index}
-                onClick={close}
-                className={`text-base font-medium px-4 py-2.5 rounded-xl transition ${
-                  location.pathname === "/" + link.url
-                    ? "bg-gold-400/15 text-gold-400"
-                    : "text-mine-shaft-200 hover:bg-mine-shaft-800 hover:text-gold-400"
-                }`}
-                to={`/${link.url}`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {links.map((link) =>
+              link.url === "#how-it-works" ? (
+                <button
+                  key={link.name}
+                  type="button"
+                  onClick={() => {
+                    close();
+                    scrollToHowItWorks(location.pathname, navigate);
+                  }}
+                  className="text-left bg-transparent border-0 cursor-pointer text-base font-medium px-4 py-2.5 rounded-xl text-mine-shaft-200 hover:bg-mine-shaft-800 hover:text-gold-400 transition"
+                >
+                  {link.name}
+                </button>
+              ) : (
+                <Link
+                  key={link.name}
+                  onClick={close}
+                  className={`text-base font-medium px-4 py-2.5 rounded-xl transition ${
+                    location.pathname === "/" + link.url ||
+                    (link.url === "companies" && location.pathname.startsWith("/company/"))
+                      ? "bg-gold-400/15 text-gold-400"
+                      : "text-mine-shaft-200 hover:bg-mine-shaft-800 hover:text-gold-400"
+                  }`}
+                  to={`/${link.url}`}
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
+            {!user && (
+              <div className="pt-3 mt-2 border-t border-mine-shaft-700/50 flex flex-col gap-2 px-2">
+                <Link to="/signup" onClick={close}>
+                  <Button fullWidth variant="outline" color="brightSun" radius="xl" size="sm">
+                    Sign Up
+                  </Button>
+                </Link>
+                <Link to="/login" onClick={close}>
+                  <Button
+                    fullWidth
+                    variant="gradient"
+                    gradient={{ from: "indigo", to: "violet", deg: 120 }}
+                    radius="xl"
+                    size="sm"
+                    className="force-white-text"
+                  >
+                    Login
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </Drawer>
       </div>
