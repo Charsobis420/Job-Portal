@@ -85,8 +85,8 @@ const PostJob = () => {
     };
 
     return (
-        <div className="px-16 bs-mx:px-10 md-mx:px-5 py-5">
-            <div className="text-2xl font-semibold mb-5">Post a Job</div>
+        <div className="max-w-4xl mx-auto px-6 py-8">
+            <h1 className="text-2xl font-bold mb-6 text-mine-shaft-100">{id && id !== "0" ? "Edit Job" : "Post a Job"}</h1>
             <div className="flex flex-col gap-5">
                 <div className="flex gap-10 md-mx:gap-5 [&>*]:w-1/2 sm-mx:[&>*]:!w-full sm-mx:flex-wrap">
                     <SelectInput form={form} name="jobTitle" {...select[0]} />
@@ -106,9 +106,13 @@ const PostJob = () => {
                     <div className="text-sm font-medium">Job Description <span className="text-red-500">*</span></div>
                     <TextEditor form={form} data={editorData} />
                 </div>
-                <div className="flex gap-4">
-                    <Button color="brightSun.4" onClick={handlePost} variant="light">Publish Job</Button>
-                    <Button color="brightSun.4" onClick={handleDraft} variant="outline">Save as Draft</Button>
+                <div className="flex gap-3 pt-2">
+                    <Button color="brightSun" radius="xl" onClick={handlePost} variant="filled" className="force-white-text">
+                        {id && id !== "0" ? "Update Job" : "Publish Job"}
+                    </Button>
+                    <Button color="brightSun" radius="xl" onClick={handleDraft} variant="outline">
+                        Save as Draft
+                    </Button>
                 </div>
             </div>
         </div>

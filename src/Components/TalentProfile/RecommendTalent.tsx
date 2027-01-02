@@ -1,16 +1,20 @@
 import { useParams } from "react-router-dom";
-import { talents } from "../../Data/TalentData";
 import TalentCard from "../FindTalent/TalentCard";
 
-const RecommendTalent = (props:any) => {
-    const {id} = useParams();
-    return <div>
-        <div className="text-xl font-semibold mb-5">Recommended Talent</div>
-        <div className="flex flex-col flex-wrap gap-5 justify-between">
-            {
-                props?.talents?.map((talent:any, index:any) => index < 4 && id!=talent.id && <TalentCard key={index} {...talent} />)
-            }
+const RecommendTalent = (props: any) => {
+    const { id } = useParams();
+    const list = (props?.talents || []).filter((t: any) => String(t.id) !== String(id)).slice(0, 4);
+
+    return (
+        <div className="w-full lg:w-[360px] shrink-0">
+            <div className="text-xl font-semibold mb-4 text-mine-shaft-100">Recommended Talent</div>
+            <div className="flex flex-col gap-4">
+                {list.map((talent: any, index: number) => (
+                    <TalentCard key={talent.id ?? index} {...talent} />
+                ))}
+            </div>
         </div>
-    </div>
-}
+    );
+};
+
 export default RecommendTalent;

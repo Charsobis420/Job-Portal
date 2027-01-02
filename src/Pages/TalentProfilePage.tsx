@@ -18,12 +18,11 @@ const TalentProfilePage = () => {
         })
     }, [])
     return (
-        <div className="min-h-[90vh] bg-mine-shaft-950 font-['poppins'] p-4">
-            <Divider size="xs" mx="md" />
-                <Button onClick={()=>navigate(-1)} leftSection={<IconArrowLeft size={20} />} my="sm" color="brightSun.4" variant="light">Back</Button>
-            <div className="flex gap-5 lg-mx:flex-wrap">
+        <div className="min-h-[90vh] bg-mine-shaft-950 font-['poppins'] px-6 py-6 max-w-7xl mx-auto">
+            <Button onClick={() => navigate(-1)} leftSection={<IconArrowLeft size={18} />} mb="md" color="brightSun" variant="light" radius="xl">Back</Button>
+            <div className="flex flex-col lg:flex-row gap-6 items-start">
                 <Profile />
-                <RecommendTalent talents={talents}/>
+                <RecommendTalent talents={talents} />
             </div>
         </div>
     )

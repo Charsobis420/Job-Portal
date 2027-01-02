@@ -1,29 +1,35 @@
 import { Tabs } from "@mantine/core";
 import PostedJobCard from "./PostedJobCard";
-import { activeJobs, drafts } from "../../Data/PostedJob";
 import { useEffect, useState } from "react";
 
-const PostedJob = (props:any) => {
-    const [activeTab, setActiveTab] = useState<string | null>('ACTIVE');
+const PostedJob = (props: any) => {
+    const [activeTab, setActiveTab] = useState<string | null>("ACTIVE");
     useEffect(() => {
-        setActiveTab(props.job?.jobStatus||'ACTIVE');
+        setActiveTab(props.job?.jobStatus || "ACTIVE");
     }, [props.job]);
-    return <div className="w-1/5 mt-5">
-        <div className="text-2xl font-semibold mb-5">Jobs</div>
-        <div>
-            <Tabs autoContrast variant="pills" value={activeTab} onChange={setActiveTab}>
-                <Tabs.List className="[&_button[aria-selected='false']]:bg-mine-shaft-900 font-medium">
-                    <Tabs.Tab value="ACTIVE">Active [{props.jobList?.filter((job:any) => job?.jobStatus=="ACTIVE").length}]</Tabs.Tab>
-                    <Tabs.Tab value="DRAFT">Drafts [{props.jobList?.filter((job:any) => job?.jobStatus=="DRAFT").length}]</Tabs.Tab>
-                    <Tabs.Tab value="CLOSED">Closed [{props.jobList?.filter((job:any) => job?.jobStatus=="CLOSED").length}]</Tabs.Tab>
+
+    const countBy = (status: string) =>
+        props.jobList?.filter((job: any) => job?.jobStatus === status).length ?? 0;
+
+    return (
+        <div className="w-full md:w-[290px] shrink-0 mt-2">
+            <div className="text-2xl font-bold mb-4 text-mine-shaft-100">Jobs</div>
+            <Tabs variant="pills" radius="xl" value={activeTab} onChange={setActiveTab}>
+                <Tabs.List className="flex-nowrap gap-1.5 [&_button]:!px-2.5 [&_button]:!py-1.5 [&_button]:!text-xs [&_button]:!whitespace-nowrap [&_button[aria-selected='false']]:bg-mine-shaft-900 font-medium">
+                    <Tabs.Tab value="ACTIVE">Active [{countBy("ACTIVE")}]</Tabs.Tab>
+                    <Tabs.Tab value="DRAFT">Drafts [{countBy("DRAFT")}]</Tabs.Tab>
+                    <Tabs.Tab value="CLOSED">Closed [{countBy("CLOSED")}]</Tabs.Tab>
                 </Tabs.List>
             </Tabs>
+            <div className="flex flex-col gap-3 mt-5">
+                {props.jobList
+                    ?.filter((job: any) => job?.jobStatus === activeTab)
+                    .map((item: any, index: any) => (
+                        <PostedJobCard key={item.id ?? index} {...item} />
+                    ))}
+            </div>
         </div>
-        <div className="flex flex-col flex-wrap gap-5 mt-5">
-            {
-                props.jobList?.filter((job:any) => job?.jobStatus==activeTab).map((item: any, index: any)=> <PostedJobCard key={index} {...item} />)
-            }
-        </div>
-    </div>
-}
+    );
+};
+
 export default PostedJob;

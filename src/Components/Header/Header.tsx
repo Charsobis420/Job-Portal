@@ -113,24 +113,29 @@ const Header = () => {
 
         <Drawer
           size="xs"
-          overlayProps={{ backgroundOpacity: 0.45, blur: 4 }}
+          zIndex={1000}
+          overlayProps={{ backgroundOpacity: 0.65, blur: 6 }}
+          styles={{
+            content: { backgroundColor: "rgb(var(--ms-900))" },
+            header: { backgroundColor: "rgb(var(--ms-900))", borderBottom: "1px solid var(--surface-border)" },
+          }}
           position="right"
           opened={opened}
           onClose={close}
-          closeButtonProps={{ icon: <IconX size={26} /> }}
+          closeButtonProps={{ icon: <IconX size={24} /> }}
           title={
             <span className="font-bold text-lg text-gold-400">Navigation</span>
           }
         >
-          <div className="flex flex-col gap-5 items-center pt-4">
+          <div className="flex flex-col gap-3 px-2 pt-5">
             {links.map((link, index) => (
               <Link
                 key={index}
                 onClick={close}
-                className={`text-lg font-medium transition ${
+                className={`text-base font-medium px-4 py-2.5 rounded-xl transition ${
                   location.pathname === "/" + link.url
-                    ? "text-gold-400"
-                    : "text-mine-shaft-200 hover:text-gold-400"
+                    ? "bg-gold-400/15 text-gold-400"
+                    : "text-mine-shaft-200 hover:bg-mine-shaft-800 hover:text-gold-400"
                 }`}
                 to={`/${link.url}`}
               >

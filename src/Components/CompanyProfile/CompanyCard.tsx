@@ -14,7 +14,7 @@ const CompanyCard = (props: any) => {
             className="flex justify-between bg-mine-shaft-900 border border-mine-shaft-700/50 hover:border-gold-400/50 items-center rounded-xl p-3 transition"
         >
             <div className="flex gap-3 items-center min-w-0">
-                <div className="p-2 bg-mine-shaft-800 rounded-lg shrink-0">
+                <div className="p-2 brand-logo-tile rounded-lg shrink-0">
                     <img className="h-7 w-7 object-contain" src={`/Icons/${props.name}.png`} alt={props.name} />
                 </div>
                 <div className="min-w-0">

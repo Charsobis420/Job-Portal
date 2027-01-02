@@ -110,6 +110,18 @@ html:not(.dark) .force-white-text {
   color: #ffffff !important;
 }
 
+/* Consistent high-contrast logo tiles across Dark & Light modes */
+.brand-logo-tile {
+  background-color: #1e293b;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+/* High-contrast active tab pills across Dark & Light modes */
+.mantine-Tabs-tab[data-active="true"][data-variant="pills"] {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
 /* Clean scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

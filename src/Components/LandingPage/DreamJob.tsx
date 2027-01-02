@@ -42,7 +42,7 @@ const DreamJob = () => {
                             value={jobTitle}
                             onChange={(e) => setJobTitle(e.currentTarget.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                            className="flex-1 min-w-[140px]"
+                            className="flex-1 min-w-[140px] [&_input::placeholder]:!text-mine-shaft-400"
                             classNames={{ label: "!text-mine-shaft-200 !font-medium !text-xs" }}
                             variant="unstyled"
                             px="sm"
@@ -54,7 +54,7 @@ const DreamJob = () => {
                             value={jobType}
                             onChange={(e) => setJobType(e.currentTarget.value)}
                             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                            className="flex-1 min-w-[120px]"
+                            className="flex-1 min-w-[120px] [&_input::placeholder]:!text-mine-shaft-400"
                             classNames={{ label: "!text-mine-shaft-200 !font-medium !text-xs" }}
                             variant="unstyled"
                             px="sm"
@@ -90,7 +90,7 @@ const DreamJob = () => {
                 <div className="w-[52%] sm-mx:w-full flex items-center justify-center">
                     <div className="w-full max-w-[30rem] relative">
                         <img className="w-full h-auto object-contain drop-shadow-2xl" src="/Boy.png" alt="Job seeker illustration" />
-                        <div className="glass-card absolute -right-4 bs-mx:right-0 top-[52%] xs-mx:top-[8%] rounded-2xl p-3 shadow-lg">
+                        <div className="hidden lg:block glass-card absolute -right-4 top-[52%] rounded-2xl p-3 shadow-lg">
                             <div className="text-center mb-1.5 text-xs font-semibold text-mine-shaft-100">10k+ hired</div>
                             <Avatar.Group>
                                 <Avatar size="sm" src="/avatar.png" />
@@ -99,7 +99,7 @@ const DreamJob = () => {
                                 <Avatar size="sm">+9k</Avatar>
                             </Avatar.Group>
                         </div>
-                        <div className="glass-card absolute -left-4 bs-mx:left-0 top-[24%] xs-mx:top-[62%] rounded-2xl p-3 shadow-lg flex flex-col gap-2 min-w-[190px]">
+                        <div className="hidden lg:flex glass-card absolute -left-4 top-[24%] rounded-2xl p-3 shadow-lg flex-col gap-2 min-w-[190px]">
                             <div className="flex gap-2.5 items-center">
                                 <div className="w-10 h-10 p-1.5 bg-mine-shaft-800 rounded-xl flex items-center justify-center">
                                     <img className="h-7 w-7 object-contain" src="/Google.png" alt="Google" />

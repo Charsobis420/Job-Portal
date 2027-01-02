@@ -27,7 +27,7 @@ const PostedJobDesc = (props: any) => {
 
     const renderGrid = (emptyText: string, extraProps: any) =>
         arr.length > 0 ? (
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+            <div className="mt-6 grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
                 {arr.map((talent: any, index: number) => (
                     <TalentCard key={talent.applicantId ?? index} {...talent} {...extraProps} />
                 ))}

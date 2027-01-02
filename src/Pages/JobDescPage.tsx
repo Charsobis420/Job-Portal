@@ -18,11 +18,11 @@ const JobDescPage = () => {
         })
     }, [id])
     return (
-        <div className="min-h-[100vh] bg-mine-shaft-950 font-['poppins'] p-4">
-            <Link className="my-5 inline-block" to={"/find-jobs"}>
-                <Button leftSection={<IconArrowLeft size={20} />} color="brightSun.4" variant="light">Back</Button>
+        <div className="min-h-[100vh] bg-mine-shaft-950 font-['poppins'] px-6 py-6 max-w-7xl mx-auto">
+            <Link className="mb-5 inline-block" to={"/find-jobs"}>
+                <Button leftSection={<IconArrowLeft size={18} />} color="brightSun" variant="light" radius="xl">Back</Button>
             </Link>
-            <div className="flex gap-5 justify-around bs-mx:flex-wrap">
+            <div className="flex flex-col lg:flex-row gap-8 items-start">
                 <JobDesc {...job} />
                 <RecommendedJobs />
             </div>

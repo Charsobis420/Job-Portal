@@ -24,7 +24,7 @@ const JobCard = (props: any) => {
         <div className="job-card-modern h-full p-5 flex flex-col gap-3.5 rounded-2xl shadow-card-soft">
             <div className="flex justify-between items-start gap-2">
                 <div className="flex gap-3 items-center min-w-0">
-                    <div className="p-2.5 bg-mine-shaft-800 rounded-xl shrink-0 w-11 h-11 flex items-center justify-center">
+                    <div className="p-2.5 brand-logo-tile rounded-xl shrink-0 w-11 h-11 flex items-center justify-center">
                         <img className="h-6 w-6 object-contain" src={`/Icons/${props.company}.png`} alt={props.company} />
                     </div>
                     <div className="min-w-0">

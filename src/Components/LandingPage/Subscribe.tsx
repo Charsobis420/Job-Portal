@@ -21,7 +21,7 @@ const Subscribe = () => {
             <div className="rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 p-8 md:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
                 <div className="text-3xl md-mx:text-2xl font-bold text-white force-white-text text-center lg:text-left max-w-lg">
                     Never miss your next{" "}
-                    <span className="underline decoration-cyan-300 decoration-4 underline-offset-4">
+                    <span className="underline decoration-cyan-300 decoration-2 underline-offset-8">
                         big opportunity
                     </span>
                 </div>

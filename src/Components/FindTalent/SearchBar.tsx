@@ -34,8 +34,8 @@ const SearchBar = () => {
     }
     return (
         <div>
-            <div className="flex justify-end">
-                {matches && <Button onClick={toggle} m="sm" radius="lg" variant="outline" color="brightSun.4" autoContrast >{opened ? "Close" : "Filters"} </Button>}
+            <div className="flex justify-end px-4">
+                {matches && <Button onClick={toggle} fullWidth my="sm" radius="xl" variant="light" color="brightSun">{opened ? "Close Filters" : "Show Filters"}</Button>}
             </div>
             <Collapse in={(opened || !matches)} >
                 <div className="px-5 py-8 lg-mx:!flex-wrap items-center !text-mine-shaft-100 flex">

@@ -33,7 +33,7 @@ const TextEditor = (props: any) => {
 
   return (
     <RichTextEditor editor={editor}>
-      <RichTextEditor.Toolbar style={{ backgroundColor: 'var(--bg-surface)' }} sticky stickyOffset={60}>
+      <RichTextEditor.Toolbar style={{ backgroundColor: 'rgb(var(--ms-900))' }} sticky stickyOffset={60}>
         <RichTextEditor.ControlsGroup>
           <RichTextEditor.Bold />
           <RichTextEditor.Italic />
@@ -75,7 +75,7 @@ const TextEditor = (props: any) => {
         </RichTextEditor.ControlsGroup>
       </RichTextEditor.Toolbar>
 
-      <RichTextEditor.Content style={{ backgroundColor: 'var(--bg-surface)' }} />
+      <RichTextEditor.Content style={{ backgroundColor: 'rgb(var(--ms-900))', minHeight: '220px' }} />
     </RichTextEditor>
   );
 }

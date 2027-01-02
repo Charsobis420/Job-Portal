@@ -39,7 +39,7 @@ const Profile = (props: any) => {
         closeMsg();
     };
 
-    return <div className="w-2/3 lg-mx:w-full">
+    return <div className="w-full lg:flex-1 min-w-0">
         <div className="">
             <div className="relative">
                 <img className="rounded-t-2xl xl-mx:h-40 w-full h-48 object-cover xs-mx:h-32" src="/assets/profile/banner.jpg" alt="Profile banner" />
@@ -48,9 +48,9 @@ const Profile = (props: any) => {
                 </div>
             </div>
             <div className="px-3 mt-16">
-                <div className="text-3xl xs-mx:text-2xl font-semibold flex justify-between items-center gap-3">
-                    <span>{profile?.name}</span>
-                    <Button size={matches ? "sm" : "md"} color="brightSun" variant="light" radius="xl" onClick={openMsg}>
+                <div className="text-3xl xs-mx:text-2xl font-bold flex flex-wrap justify-between items-center gap-3">
+                    <h1 className="text-3xl xs-mx:text-2xl font-bold m-0 text-mine-shaft-100">{profile?.name}</h1>
+                    <Button size={matches ? "sm" : "md"} color="brightSun" variant="filled" radius="xl" onClick={openMsg} className="shrink-0 whitespace-nowrap force-white-text">
                         Message
                     </Button>
                 </div>

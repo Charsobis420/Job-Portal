@@ -47,25 +47,27 @@ const JobDesc = (props: any) => {
     };
 
     return (
-        <div className="w-2/3 bs-mx:w-full">
-            <div className="flex justify-between items-center flex-wrap">
-                <div className="flex gap-2 items-center">
-                    <div className="p-3 bg-mine-shaft-800 rounded-xl shrink-0 flex">
-                        <img className="h-14 xs-mx:h-10 xs-mx:w-10" src={`/Icons/${props.company}.png`} alt="" />
+        <div className="w-full lg:flex-1 min-w-0">
+            <div className="flex justify-between items-center flex-wrap gap-4">
+                <div className="flex gap-3 items-center min-w-0">
+                    <div className="p-3 brand-logo-tile rounded-xl shrink-0 flex">
+                        <img className="h-14 w-14 xs-mx:h-10 xs-mx:w-10 object-contain" src={`/Icons/${props.company}.png`} alt={props.company || "Company"} />
                     </div>
-                    <div>
-                        <div className="font-semibold text-2xl xs-mx:text-xl">{props.jobTitle}</div>
-                        <div className="text-lg text-mine-shaft-300 flex flex-wrap xs-mx:text-base">
-                            <span>{props.company} &bull; </span>
-                            <span>{timeAgo(props.postTime || "")} &bull; </span>
+                    <div className="min-w-0">
+                        <h1 className="font-bold text-2xl xs-mx:text-xl m-0 text-mine-shaft-100">{props.jobTitle}</h1>
+                        <div className="text-base text-mine-shaft-300 flex flex-wrap gap-1.5 items-center mt-0.5 xs-mx:text-sm">
+                            <span>{props.company}</span>
+                            <span>&bull;</span>
+                            <span>{timeAgo(props.postTime || "")}</span>
+                            <span>&bull;</span>
                             <span>{applicantCount} Applicants</span>
                         </div>
                     </div>
                 </div>
-                <div className="flex sm:flex-col gap-2 items-center sm-mx:my-5 sm-mx:w-full sm-mx:[&>Button]:w-1/2">
+                <div className="flex gap-2.5 items-center shrink-0 sm-mx:w-full">
                     {(props.edit || !applied) && (
                         <Link to={props.edit ? `/post-job/${props.id}` : `/apply-job/${props.id}`}>
-                            <Button color="brightSun.4" size="sm" variant="light">
+                            <Button color="brightSun" size="sm" variant="filled" radius="xl" className="force-white-text">
                                 {props.closed ? "Reopen" : props.edit ? "Edit" : "Apply"}
                             </Button>
                         </Link>
@@ -116,8 +118,8 @@ const JobDesc = (props: any) => {
                 <div className="text-xl font-semibold mb-5">About Company</div>
                 <div className="flex items-center justify-between mb-3 xs-mx:flex-wrap xs-mx:gap-2">
                     <div className="flex gap-2 items-center">
-                        <div className="p-3 bg-mine-shaft-800 rounded-xl">
-                            <img className="h-8" src={`/Icons/${props.company}.png`} alt="" />
+                        <div className="p-3 brand-logo-tile rounded-xl">
+                            <img className="h-8 w-8 object-contain" src={`/Icons/${props.company}.png`} alt={props.company || "Company"} />
                         </div>
                         <div className="flex flex-col">
                             <div className="font-medium text-lg">{props.company}</div>

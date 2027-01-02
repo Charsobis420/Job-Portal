@@ -11,7 +11,7 @@ const Companies = () => {
                 {companies.map((company, index) => (
                     <div
                         key={index}
-                        className="mx-6 px-5 py-3 bg-mine-shaft-900 border border-mine-shaft-700/50 rounded-2xl flex items-center justify-center shadow-sm hover:border-gold-400/50 transition"
+                        className="mx-5 px-5 py-3 brand-logo-tile rounded-2xl flex items-center justify-center shadow-sm hover:border-indigo-400 transition"
                     >
                         <img className="h-10 w-auto object-contain" src={`/Companies/${company}.png`} alt={company} />
                     </div>

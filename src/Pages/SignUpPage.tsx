@@ -13,28 +13,28 @@ const SignUpPage = () => {
 
     return (
         <div className="min-h-screen w-full bg-mine-shaft-950 hero-gradient-bg font-['poppins'] overflow-x-hidden relative flex flex-col">
-            <div className="absolute top-5 left-5 right-5 z-20 flex items-center justify-between">
+            <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between">
                 <Button
                     size="sm"
-                    color="indigo"
+                    color="brightSun"
                     radius="xl"
                     onClick={() => navigate("/")}
-                    leftSection={<IconArrowLeft size={18} />}
-                    variant="white"
-                    className="shadow-md"
+                    leftSection={<IconArrowLeft size={16} />}
+                    variant={isDark ? "light" : "white"}
+                    className="shadow-md !bg-mine-shaft-900/95 border border-mine-shaft-700/60"
                 >
                     Home
                 </Button>
                 <Tooltip label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"} withArrow>
                     <ActionIcon
                         onClick={toggleTheme}
-                        variant="light"
-                        color="brightSun"
+                        variant="default"
                         size="lg"
                         radius="xl"
                         aria-label="Toggle color theme"
+                        className="shadow-md !bg-mine-shaft-900/95 !border-mine-shaft-700/60"
                     >
-                        {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
+                        {isDark ? <IconSun size={18} className="text-indigo-300" /> : <IconMoon size={18} className="text-indigo-600" />}
                     </ActionIcon>
                 </Tooltip>
             </div>
@@ -69,7 +69,7 @@ const SignUpPage = () => {
                 </div>
 
                 {/* Auth form panel */}
-                <div className={`flex items-center justify-center w-full py-20 px-4 ${isSignUp ? "md:order-1" : "md:order-2"}`}>
+                <div className={`flex items-center justify-center w-full py-12 px-4 ${isSignUp ? "md:order-1" : "md:order-2"}`}>
                     {isSignUp ? <SignUp /> : <Login />}
                 </div>
             </div>

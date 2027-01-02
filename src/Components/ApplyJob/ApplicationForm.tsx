@@ -95,11 +95,11 @@ const ApplicationForm = () => {
                 </div>
                 <FileInput {...form.getInputProps("resume")} accept="application/pdf" readOnly={preview} variant={preview ? "unstyled" : "default"} className={preview ? "text-mine-shaft-300 font-semibold" : ""} withAsterisk leftSection={<IconPaperclip stroke={1.5} />} label="Attach your CV (PDF, max 2 MB)" placeholder="Your CV" leftSectionPointerEvents="none" />
                 <Textarea {...form.getInputProps("coverLetter")} readOnly={preview} variant={preview ? "unstyled" : "default"} className={preview ? "text-mine-shaft-300 font-semibold" : ""} withAsterisk placeholder="Type something about yourself..." label="Cover Letter" autosize minRows={4} />
-                {!preview && <Button onClick={handlePreview} color="brightSun.4" variant="light">Preview</Button>}
+                {!preview && <Button onClick={handlePreview} color="brightSun" variant="filled" radius="xl" className="force-white-text">Preview</Button>}
                 {preview && (
-                    <div className="flex gap-10 [&>*]:w-1/2">
-                        <Button fullWidth onClick={handlePreview} color="brightSun.4" variant="outline">Edit</Button>
-                        <Button fullWidth onClick={handleSubmit} color="brightSun.4" variant="light">Submit</Button>
+                    <div className="flex gap-4 [&>*]:w-1/2">
+                        <Button fullWidth onClick={handlePreview} color="brightSun" variant="outline" radius="xl">Edit</Button>
+                        <Button fullWidth onClick={handleSubmit} color="brightSun" variant="filled" radius="xl" className="force-white-text">Submit</Button>
                     </div>
                 )}
             </div>

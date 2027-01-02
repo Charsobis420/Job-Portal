@@ -13,7 +13,7 @@ const Working = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div className="relative flex justify-center">
                     <img className="w-full max-w-[26rem] object-contain" src="/Working/Girl.png" alt="Candidate building profile" />
-                    <div className="glass-card w-44 flex top-[16%] right-2 sm:right-8 absolute flex-col items-center gap-2 rounded-2xl p-3.5 shadow-lg">
+                    <div className="hidden lg:flex glass-card w-44 top-[16%] right-2 sm:right-8 absolute flex-col items-center gap-2 rounded-2xl p-3.5 shadow-lg">
                         <Avatar size="lg" src="/avatar1.png" alt="Candidate avatar" />
                         <div className="text-xs font-semibold text-mine-shaft-100 text-center">Complete your profile</div>
                         <Progress w="100%" size="sm" radius="xl" value={70} color="brightSun" />
@@ -26,7 +26,7 @@ const Working = () => {
                             key={index}
                             className="job-card-modern flex items-center gap-5 p-5 rounded-2xl"
                         >
-                            <div className="p-3 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-gold-400/30 rounded-2xl shrink-0">
+                            <div className="p-3 bg-indigo-100 border border-indigo-200 rounded-2xl shrink-0">
                                 <img className="h-10 w-10 object-contain" src={`/Working/${item.icon || item.name}.png`} alt={item.name} />
                             </div>
                             <div>

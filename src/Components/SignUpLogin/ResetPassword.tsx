@@ -103,7 +103,7 @@ const ResetPassword = (props: any) => {
   };
 
   return (
-    <Modal opened={props.opened} onClose={() => { changeEmail(); props.close(); }} title="Reset Password">
+    <Modal opened={props.opened} onClose={() => { changeEmail(); props.close(); }} title="Reset Password" centered radius="lg">
       <div className="flex flex-col gap-6">
         <TextInput
           value={email}
@@ -119,9 +119,9 @@ const ResetPassword = (props: any) => {
             <Button
               loading={otpSending && !otpSent}
               size="xs"
-              className="mr-1"
+              color="brightSun"
+              className="mr-1 force-white-text"
               onClick={handleSendOtp}
-              autoContrast
               disabled={email.trim() === "" || otpSent}
               variant="filled"
             >

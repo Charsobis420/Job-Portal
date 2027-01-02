@@ -28,6 +28,11 @@ const JobCategory = () => {
                 slideGap="lg"
                 align="start"
                 loop
+                controlSize={36}
+                px={{ base: 0, sm: 44 }}
+                styles={{
+                    controls: { left: 0, right: 0, paddingLeft: 0, paddingRight: 0 },
+                }}
                 className="focus-visible:[&_button]:!outline-none"
                 nextControlIcon={<IconArrowRight className="h-5 w-5" />}
                 previousControlIcon={<IconArrowLeft className="h-5 w-5" />}
@@ -39,7 +44,7 @@ const JobCategory = () => {
                             onClick={() => handleBrowse(category.name)}
                             className="job-card-modern w-full h-full flex flex-col items-center text-center gap-3 p-6 rounded-2xl cursor-pointer"
                         >
-                            <div className="p-3.5 bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-gold-400/30 rounded-2xl">
+                            <div className="p-3.5 bg-indigo-100 border border-indigo-200 rounded-2xl">
                                 <img className="h-9 w-9 object-contain" src={`/Category/${category.name}.png`} alt={category.name} />
                             </div>
                             <div className="text-mine-shaft-100 text-lg font-semibold">{category.name}</div>

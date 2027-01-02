@@ -47,14 +47,14 @@ const Info = () => {
     return (
         <>
             <div className="text-3xl xs-mx:text-2xl font-bold text-mine-shaft-100 flex justify-between items-center">
-                <span>{user?.name || profile?.name}</span>
+                <h1 className="text-3xl xs-mx:text-2xl font-bold m-0 text-mine-shaft-100">{user?.name || profile?.name}</h1>
                 <div className="flex gap-1">
                     {edit && (
-                        <ActionIcon onClick={handleSave} size={matches ? "md" : "lg"} color="teal" variant="light">
+                        <ActionIcon onClick={handleSave} size={matches ? "md" : "lg"} color="teal" variant="light" aria-label="Save profile info">
                             <IconCheck className="h-4/5 w-4/5" />
                         </ActionIcon>
                     )}
-                    <ActionIcon onClick={handleClick} size={matches ? "md" : "lg"} color={edit ? "red" : "brightSun"} variant="light">
+                    <ActionIcon onClick={handleClick} size={matches ? "md" : "lg"} color={edit ? "red" : "brightSun"} variant="light" aria-label={edit ? "Cancel editing profile info" : "Edit profile info"}>
                         {edit ? <IconX className="h-4/5 w-4/5" /> : <IconPencil className="h-4/5 w-4/5" />}
                     </ActionIcon>
                 </div>

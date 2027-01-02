@@ -16,25 +16,29 @@ const Company = () => {
     const details = getCompanyDetails(companyName);
 
     return (
-        <div className="w-3/4 lg-mx:w-full">
+        <div className="w-full lg:flex-1 min-w-0">
             <div className="rounded-2xl overflow-hidden bg-mine-shaft-900 border border-mine-shaft-700/60 shadow-card-soft">
                 <div className="relative">
                     <img className="w-full h-48 object-cover" src="/assets/profile/banner.jpg" alt={`${companyName} banner`} />
                     <img
-                        className="w-28 h-28 rounded-2xl bg-mine-shaft-900 p-3 -bottom-14 absolute left-6 border-mine-shaft-900 border-4 shadow-lg object-contain"
+                        className="w-28 h-28 rounded-2xl brand-logo-tile p-3 -bottom-14 absolute left-6 shadow-lg object-contain"
                         src={iconFile}
                         alt={companyName}
                     />
                 </div>
                 <div className="px-6 pt-16 pb-6">
                     <div className="text-3xl font-bold flex flex-wrap gap-4 justify-between items-center text-mine-shaft-100">
-                        <span>{companyName}</span>
-                        <Avatar.Group>
-                            <Avatar src="/avatar.png" alt="Employee" />
-                            <Avatar src="/avatar1.png" alt="Employee" />
-                            <Avatar src="/avatar2.png" alt="Employee" />
-                            <Avatar>{details.Size.split(" ")[0]}</Avatar>
-                        </Avatar.Group>
+                        <h1 className="text-3xl font-bold m-0 text-mine-shaft-100">{companyName}</h1>
+                        <div className="flex items-center gap-2">
+                            <Avatar.Group>
+                                <Avatar size="sm" src="/avatar.png" alt="Employee" />
+                                <Avatar size="sm" src="/avatar1.png" alt="Employee" />
+                                <Avatar size="sm" src="/avatar2.png" alt="Employee" />
+                            </Avatar.Group>
+                            <span className="px-3 py-1 rounded-full bg-gold-400/10 text-gold-400 text-xs font-semibold whitespace-nowrap">
+                                {details.Size}
+                            </span>
+                        </div>
                     </div>
                     <div className="text-base flex gap-1.5 items-center text-mine-shaft-300 mt-1">
                         <IconMapPin className="h-5 w-5 text-gold-400" stroke={1.6} /> {details.Headquarters}
