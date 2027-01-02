@@ -56,14 +56,17 @@ const jobCategory = [
 const work = [
     {
         "name": "Build Your Resume",
+        "icon": "Build your resume",
         "desc": "Create a standout resume with your skills."
     },
     {
         "name": "Apply for Job",
+        "icon": "Apply for job",
         "desc": "Find and apply for jobs that match your skills."
     },
     {
         "name": "Get Hired",
+        "icon": "Get hired",
         "desc": "Connect with employers and start your new job."
     }
 ]

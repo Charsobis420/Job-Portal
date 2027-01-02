@@ -27,7 +27,7 @@ const Working = () => {
                             className="job-card-modern flex items-center gap-5 p-5 rounded-2xl"
                         >
                             <div className="p-3 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 border border-gold-400/30 rounded-2xl shrink-0">
-                                <img className="h-10 w-10 object-contain" src={`/Working/${item.name}.png`} alt={item.name} />
+                                <img className="h-10 w-10 object-contain" src={`/Working/${item.icon || item.name}.png`} alt={item.name} />
                             </div>
                             <div>
                                 <div className="text-xs font-semibold text-gold-400 uppercase tracking-wide mb-0.5">Step {index + 1}</div>

@@ -55,6 +55,7 @@ const TalentCard = (props: any) => {
 
     const safeWebsite = sanitizeExternalUrl(props.website);
     const subtitle = [profile?.jobTitle, profile?.company].filter(Boolean).join(" • ");
+    const profileLinkId = profile?.id ?? props.applicantId;
 
     return (
         <div className="job-card-modern h-full p-5 flex flex-col gap-3.5 rounded-2xl shadow-card-soft">
@@ -114,8 +115,8 @@ const TalentCard = (props: any) => {
                 <div className="grid grid-cols-2 gap-2">
                     {!props.invited ? (
                         <>
-                            <Link to={`/talent-profile/${profile?.id}`}>
-                                <Button color="brightSun" variant="outline" radius="xl" size="sm" fullWidth>
+                            <Link to={profileLinkId != null ? `/talent-profile/${profileLinkId}` : "#"}>
+                                <Button color="brightSun" variant="outline" radius="xl" size="sm" fullWidth disabled={profileLinkId == null}>
                                     Profile
                                 </Button>
                             </Link>
@@ -132,8 +133,8 @@ const TalentCard = (props: any) => {
                                     Schedule
                                 </Button>
                             ) : (
-                                <Link to={`/talent-profile/${profile?.id}`}>
-                                    <Button color="brightSun" variant="light" radius="xl" size="sm" fullWidth>
+                                <Link to={profileLinkId != null ? `/talent-profile/${profileLinkId}` : "#"}>
+                                    <Button color="brightSun" variant="light" radius="xl" size="sm" fullWidth disabled={profileLinkId == null}>
                                         Details
                                     </Button>
                                 </Link>
