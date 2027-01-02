@@ -3,6 +3,7 @@
 Web application for the **JobHook** job portal built with **React 18**, **TypeScript**, **Redux Toolkit**, **Mantine UI v7**, **Tailwind CSS**, and **Axios**.
 
 Companion backend API: [JobPortal-Backend](https://github.com/Charsobis420/JobPortal-Backend)  
+**Live Frontend:** [`https://job-portal-smoky-delta-12.vercel.app`](https://job-portal-smoky-delta-12.vercel.app)  
 Live API Health Check: [`https://jobportal-backend-x7cl.onrender.com/health`](https://jobportal-backend-x7cl.onrender.com/health) *(Render free tier may take ~50s to wake up on the first request)*
 
 ---
