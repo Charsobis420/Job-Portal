@@ -63,5 +63,8 @@
   },
   "devDependencies": {
     "tailwindcss": "^3.4.15"
+  },
+  "overrides": {
+    "watchpack": "2.9.1"
   }
 }
